@@ -12,4 +12,4 @@
 
 Опубліковано: https://dwg.morntrace.com. Оновлення: `npm run build`, потім `npx wrangler deploy` (лише статичні файли з `dist`, без серверного коду).
 
-DWG читає [@mlightcad/libredwg-web](https://github.com/mlightcad/libredwg-web) 0.8.2 (GPL-3.0; там же вихідний код модуля WebAssembly). Шрифти Mulish і Source Sans 3 — за ліцензією SIL OFL.
+DWG читає [@mlightcad/libredwg-web](https://github.com/mlightcad/libredwg-web) 0.8.2 (GPL-3.0; там же вихідний код модуля WebAssembly). Шрифти Philosopher, Mulish і Source Sans 3 — за ліцензією SIL OFL (`public/fonts-license.txt`).

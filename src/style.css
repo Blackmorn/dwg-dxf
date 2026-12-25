@@ -26,24 +26,37 @@
   font-display: swap;
   src: url('@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2') format('woff2');
 }
+@font-face {
+  font-family: 'Philosopher';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/philosopher-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F, U+2191-2199;
+}
+@font-face {
+  font-family: 'Philosopher';
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/philosopher-cyrillic-700-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+2116;
+}
 
 :root {
-  color-scheme: light dark;
-  --page: light-dark(#ece8df, #292825);
-  --card: light-dark(#f7f4ed, #33322e);
-  --warm: light-dark(#f1e6d4, #45392a);
-  --line: light-dark(#cdc6b8, #4a4841);
-  --text: light-dark(#38352e, #e4e0d6);
-  --strong: light-dark(#1c1a16, #f7f4ec);
-  --dim: light-dark(#625d51, #b3afa4);
-  --accent: light-dark(#7a5736, #dcc0a1);
-  --main: light-dark(#8f5820, #e3b06a);
-  --on-main: light-dark(#ffffff, #262420);
-  --bad: light-dark(#a93428, #ee8d82);
-  --note: light-dark(#7a5204, #e8bd6a);
-  /* Ескіз завжди на темному, як в AutoCAD: кольори шарів розраховано на темне поле. */
-  --sheet: #22211f;
-  --round: 12px;
+  color-scheme: dark;
+  --page: #14110e;
+  --card: #1f1a15;
+  --warm: #33271b;
+  --line: #3a3027;
+  --text: #d9d0c3;
+  --strong: #fbf4e9;
+  --dim: #a29686;
+  --accent: #e5ab69;
+  --main: #e5ab69;
+  --on-main: #1c1206;
+  --bad: #ff8f7d;
+  --note: #f0c675;
+  --sheet: #0d0b09;
+  --round: 22px;
 }
 
 * {
@@ -57,7 +70,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--page);
+  background: radial-gradient(900px 520px at 50% -80px, #4a3320 0%, transparent 70%), var(--page);
   color: var(--text);
   font:
     17px/1.5 'Source Sans 3',
@@ -69,27 +82,32 @@ body {
 .top,
 main,
 footer {
-  width: min(100% - 40px, 860px);
+  width: min(100% - 40px, 960px);
   margin-inline: auto;
 }
 main {
   flex: 1;
-  padding-block: clamp(24px, 6vh, 56px) 56px;
+  padding-block: 0 72px;
 }
 h1 {
   margin: 0;
   color: var(--strong);
-  font-size: clamp(34px, 6vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-family: 'Philosopher', Georgia, serif;
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 1.08;
 }
 h2 {
   margin: 0;
   color: var(--strong);
   font-size: 17px;
 }
+.hero {
+  text-align: center;
+  padding-top: clamp(40px, 8vh, 88px);
+}
 .lead {
-  margin: 10px 0 28px;
+  max-width: 54ch;
+  margin: 20px auto 40px;
   font-size: 19px;
 }
 a,
@@ -108,10 +126,11 @@ a,
   display: grid;
   justify-items: center;
   gap: 4px;
-  padding: 44px 20px;
-  border: 2px dashed var(--accent);
+  padding: 64px 20px;
+  border: 1px solid #6b5138;
   border-radius: var(--round);
-  background: var(--card);
+  background: linear-gradient(180deg, #2a2119, #1b1611);
+  box-shadow: 0 30px 80px -30px rgb(229 171 105 / 0.45);
   text-align: center;
   cursor: pointer;
   transition:
@@ -126,11 +145,14 @@ a,
   pointer-events: none;
 }
 .drop svg {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 6px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  padding: 14px;
+  border-radius: 50%;
+  background: var(--main);
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--on-main);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -150,7 +172,22 @@ a,
   background: var(--warm);
 }
 .over .drop {
-  border-style: solid;
+  border-color: var(--accent);
+}
+.private {
+  margin: 16px 0 0;
+  color: var(--dim);
+  font-size: 15px;
+}
+.busy .hero {
+  padding-top: 32px;
+}
+.busy .lead {
+  display: none;
+}
+.busy h1 {
+  margin-bottom: 24px;
+  font-size: clamp(30px, 4vw, 40px);
 }
 .busy .drop {
   padding-block: 18px;
@@ -175,7 +212,7 @@ button,
   min-height: 42px;
   padding: 8px 18px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 99px;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -307,82 +344,27 @@ button.sketch {
   margin: 2px 0 0;
 }
 
-.about {
-  margin-top: 56px;
-}
-.about h2,
-.promo h2 {
-  font-size: 24px;
-  line-height: 1.25;
-}
 .does {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 10px;
-  margin: 16px 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 72px 0 0;
   padding: 0;
   list-style: none;
+  text-align: center;
 }
 .does li {
-  padding: 16px 18px;
+  padding: 24px 20px;
   border: 1px solid var(--line);
   border-radius: var(--round);
   background: var(--card);
 }
 .does strong {
   display: block;
+  margin-bottom: 6px;
   color: var(--strong);
+  font: 700 22px 'Philosopher', Georgia, serif;
 }
-.steps {
-  margin: 14px 0 0;
-  padding-left: 22px;
-}
-.steps li::marker {
-  color: var(--accent);
-  font-weight: 700;
-}
-.steps li + li {
-  margin-top: 6px;
-}
-.faq details {
-  border-bottom: 1px solid var(--line);
-}
-.faq summary {
-  padding: 14px 0;
-  color: var(--strong);
-  font-weight: 700;
-  cursor: pointer;
-}
-.faq summary::marker {
-  color: var(--accent);
-}
-.faq details p {
-  margin: 0 0 16px;
-  max-width: 68ch;
-}
-.promo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 28px;
-  margin-top: 56px;
-  padding: 24px;
-  border-radius: var(--round);
-  background: var(--warm);
-}
-.promo div {
-  flex: 1 1 340px;
-}
-.promo p {
-  margin: 6px 0 0;
-}
-.promo .get {
-  display: inline-flex;
-  align-items: center;
-  color: var(--on-main);
-}
-
 .top {
   display: flex;
   align-items: center;
@@ -391,7 +373,13 @@ button.sketch {
 }
 .brand {
   color: var(--strong);
-  font-weight: 700;
+  font: 700 22px 'Philosopher', Georgia, serif;
+}
+.pill {
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  text-decoration: none;
 }
 
 footer {
@@ -444,6 +432,12 @@ dialog::backdrop {
   background: var(--sheet);
 }
 
+@media (max-width: 700px) {
+  .does {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+}
 @media (max-width: 620px) {
   .file {
     grid-template-columns: 96px minmax(0, 1fr);

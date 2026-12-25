@@ -11,18 +11,19 @@
     <meta property="og:title" content="DWG в DXF онлайн — перетворювач креслень" />
     <meta property="og:description" content="Безкоштовно, без AutoCAD і реєстрації. Файли не залишають ваш комп’ютер." />
     <meta property="og:locale" content="uk_UA" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <header class="top">
       <span class="brand">DWG → DXF</span>
-      <a href="https://morntrace.com" rel="noopener">Morntrace</a>
+      <a class="pill" href="https://morntrace.com" rel="noopener">Morntrace</a>
     </header>
     <main>
-      <h1>DWG у DXF онлайн</h1>
-      <p class="lead">Безкоштовно, без AutoCAD і реєстрації. Креслення не залишає ваш комп’ютер.</p>
+      <div class="hero">
+        <h1>Конвертер DWG&nbsp;у&nbsp;DXF</h1>
+        <p class="lead">Перетворіть DWG у DXF: дублі зникнуть, контури з’єднаються, а про щілини ви дізнаєтеся до того, як увімкнете лазер.</p>
 
       <label class="drop" id="drop">
         <input type="file" id="pick" accept=".dwg" multiple />
@@ -30,6 +31,9 @@
         <span class="drop-title">Перетягніть сюди креслення DWG</span>
         <span class="drop-or">або <span class="link">оберіть файли</span></span>
       </label>
+
+        <p class="private">Безкоштовно. Файли не залишають ваш комп’ютер.</p>
+      </div>
 
       <section id="work" hidden aria-label="Креслення">
         <div class="bar">
@@ -40,56 +44,11 @@
         <ul id="list"></ul>
       </section>
 
-      <section class="about" aria-labelledby="h-does">
-        <h2 id="h-does">Що буде у файлі DXF</h2>
-        <ul class="does">
-          <li><strong>Той самий розмір</strong>Розміри 1:1, шари й кольори — як у DWG.</li>
-          <li><strong>Чисті контури</strong>Дублі ліній прибрано, лінії з’єднано, контури замкнено.</li>
-          <li><strong>Попередження про щілини</strong>Незамкнене місце обведено на ескізі, щоб ви виправили його до різання.</li>
-          <li><strong>Для лазера й плотера</strong>DXF версії R12. Плавні криві записано короткими відрізками, відхилення — до 0,005 мм.</li>
-        </ul>
-      </section>
-
-      <section class="about" aria-labelledby="h-how">
-        <h2 id="h-how">Як перетворити</h2>
-        <ol class="steps">
-          <li>Перетягніть на сторінку один чи кілька файлів DWG або цілу папку.</li>
-          <li>Перевірте на ескізі розмір і контури.</li>
-          <li>Завантажте DXF: по одному або всі разом в архіві ZIP.</li>
-        </ol>
-      </section>
-
-      <section class="about faq" aria-labelledby="h-faq">
-        <h2 id="h-faq">Запитання й відповіді</h2>
-        <details>
-          <summary>Чи надсилаються мої креслення на сервер?</summary>
-          <p>Ні. Файл читає сам браузер на вашому комп’ютері. Сторінці заборонено надсилати дані на інші адреси.</p>
-        </details>
-        <details>
-          <summary>Чи потрібен AutoCAD?</summary>
-          <p>Ні, достатньо браузера.</p>
-        </details>
-        <details>
-          <summary>Що означає «контур не замкнено»?</summary>
-          <p>Між кінцями двох ліній є щілина до 1 мм. Лазер не виріже деталь повністю. Кінці, що розходяться не більше ніж на 0,01 мм, з’єднуються самі, ширшу щілину треба виправити в кресленні.</p>
-        </details>
-        <details>
-          <summary>Що не переноситься в DXF?</summary>
-          <p>Картинки та вставлені документи. Штрихування лишається тільки контуром. Креслення береться з простору моделі, а не з аркушів. Про пропущене написано під ескізом.</p>
-        </details>
-        <details>
-          <summary>Чому в мене «У файлі немає ліній»?</summary>
-          <p>Найчастіше креслення лежить на аркуші. Перенесіть його в простір моделі й збережіть файл ще раз.</p>
-        </details>
-      </section>
-
-      <section class="promo" aria-labelledby="h-morntrace">
-        <div>
-          <h2 id="h-morntrace">Креслите лекала для шкіри?</h2>
-          <p>Morntrace — креслярська програма для виробів зі шкіри: шов, проколи під пробійник, друк 1:1.</p>
-        </div>
-        <a class="get main" href="https://morntrace.com" rel="noopener">Відкрити Morntrace</a>
-      </section>
+      <ul class="does">
+        <li><strong>Без дублів</strong>Однакові лінії й накладки прибрано: лазер не піде двічі по одному місцю.</li>
+        <li><strong>Цілі контури</strong>Окремі відрізки й дуги з’єднано в одну лінію.</li>
+        <li><strong>Щілини на виду</strong>Розрив до 1 мм обведено на ескізі. Виправте його до різання.</li>
+      </ul>
     </main>
 
     <footer>
