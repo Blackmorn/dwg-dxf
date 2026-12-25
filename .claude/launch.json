@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dwg-dxf", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5260 },
+    { "name": "dwg-dxf-build", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview"], "port": 5261 }
+  ]
+}

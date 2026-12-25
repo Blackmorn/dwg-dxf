@@ -1,0 +1,10 @@
+// https://dwg.morntrace.com — лише готові файли з dist, без серверного коду.
+// Оновлення: npm run build, потім npx wrangler deploy.
+{
+  "name": "dwg-dxf",
+  "compatibility_date": "2026-11-19",
+  "preview_urls": false,
+  "workers_dev": false,
+  "routes": [{ "pattern": "dwg.morntrace.com", "custom_domain": true }],
+  "assets": { "directory": "./dist" },
+}

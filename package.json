@@ -1,0 +1,25 @@
+{
+  "name": "dwg-dxf",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Перетворювач креслень DWG у DXF, що працює в браузері",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "check": "tsc",
+    "test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/mulish": "^5.3.0",
+    "@fontsource/source-sans-3": "^5.3.1",
+    "@mlightcad/libredwg-web": "^0.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.5"
+  }
+}
